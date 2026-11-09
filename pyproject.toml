@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+[project]
+name = "youtube-lab-mcp"
+version = "0.2.0"
+description = "YouTube Video Intelligence MCP Server; live derived features policy-gated"
+requires-python = ">=3.12"
+dependencies = ["mcp>=2.3,<3", "pydantic>=2.12,<3", "httpx>=0.28,<1", "google-auth>=2.40,<3", "google-auth-oauthlib>=1.2,<2", "keyring>=25,<26", "tzdata>=2026"]
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.12", "build>=1", "pytest-cov>=6", "pip-tools>=7", "pyyaml>=6"]
+[project.scripts]
+youtube-mcp = "youtube_mcp.server:main"
+youtube-approve = "youtube_mcp.cli:main"
+[tool.hatch.build.targets.wheel]
+packages = ["src/youtube_mcp"]
+dev-mode-dirs = ["src"]
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+[tool.ruff]
+line-length = 110
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "scripts", "docs", "brain", "skills", ".github", ".gitleaks.toml", "README.md", "PROJECT_STATUS.md", "CHANGELOG.md", "AGENTS.md", "pyproject.toml", "requirements.lock"]
+exclude = ["tmp", "output", ".venv", ".git", "**/__pycache__", "**/*.sqlite*"]

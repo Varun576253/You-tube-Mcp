@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+*.sqlite*
+.env
+client_secret*.json
+token*.json
+tmp/
+
+.coverage
+.coverage.*
+htmlcov/
