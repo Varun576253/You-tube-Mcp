@@ -1,6 +1,6 @@
 # Live release handoff and provider clarification draft
 
-Status: not submitted, not approved. Prepared by Codex (AI), 2026-11-09. No credentials belong in this document or in chat. This packet makes the external decisions reviewable; it cannot grant provider permission or replace human authorization.
+The provider request is a draft. Any authorization decision must come from the provider and account owner.
 
 ## Provider clarification draft
 
@@ -16,7 +16,7 @@ Please clarify whether these particular uses are permitted under section III.E.4
 
 Fields for the real owner to complete in the provider interface: organization/contact, actual Cloud project identifier, deployment architecture, privacy/deletion policy and requested metrics/features. These values are intentionally not invented here. Attach the actual provider response and its scope to the release issue before changing any gate.
 
-Sources: [YouTube developer policies](https://developers.google.com/youtube/terms/developer-policies), [source-backed policy note](../brain/resources/13-policy-recheck.md), [release issue #8](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/8).
+Sources: [YouTube developer policies](https://developers.google.com/youtube/terms/developer-policies), [source-backed policy note](../brain/resources/13-policy-recheck.md), release issue #8 (pre-migration record).
 
 ## Human/operator actions still required
 

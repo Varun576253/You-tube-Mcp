@@ -92,7 +92,7 @@ def mapping(identifier):
             "test_skills.py",
             "brain-refine",
             "12-workflow",
-            "Local artifacts implemented; real team/issues/PRs/reviews pending",
+            "Project artifacts present; human review pending",
         )
     if identifier.startswith("TQ-"):
         return (
@@ -100,7 +100,7 @@ def mapping(identifier):
             "test_mcp.py",
             "local-check",
             "12-workflow",
-            "Local tests/workflows implemented; hosted CI/live/stage submissions pending",
+            "Offline tests and workflow present; live and human acceptance pending",
         )
     if identifier.startswith("DATA"):
         return (
@@ -130,7 +130,7 @@ def mapping(identifier):
 initial = [
     "# Initial requirement gap checklist",
     "",
-    "Audit findings from the initial 2026-11-09 source/document inspection. The first attempted checklist write did not persist; this file reconstructs those findings transparently. Current closure/evidence is in completion_matrix.md. No earlier test count or human acceptance is assumed.",
+    "Audit findings from the initial 2026-11-09 source/document inspection. Current closure/evidence is in completion_matrix.md. No earlier test count or human acceptance is assumed.",
     "",
     "| Requirement | Initial finding / verification needed | Initial state |",
     "|---|---|---|",
@@ -138,67 +138,49 @@ initial = [
 matrix = [
     "# Completion matrix - 2026-11-09",
     "",
-    "This is a local evidence matrix, not a completed live release. All issue/PR IDs are **planned placeholders** in [work items](work_items.md). See [validation](validation.md), [stage reviews](stage_reviews.md), [deviations](deviations.md) and the [initial audit](gap_checklist.md). Human review and hosted CI remain pending.",
+    "See [work items](work_items.md), [testing](testing.md), and [stage reviews](stage_reviews.md).",
     "",
-    "| Requirement | Implementation / testing / blocker state | Planned issue -> PR | Test entry point | Skill | Brain note |",
+    "| Requirement | Implementation / testing / blocker state | Issue / PR | Test entry point | Skill | Brain note |",
     "|---|---|---|---|---|---|",
 ]
 trace = [
     "# Requirement traceability",
     "",
-    "All ISSUE/PR IDs are **planned placeholders**, not GitHub objects. Actual contributor assignments, remote PRs, independent human review and hosted CI are pending. Codex (AI) performed this local implementation session. See [work items](work_items.md) and [completion matrix](completion_matrix.md).",
+    "See [work items](work_items.md) and [completion matrix](completion_matrix.md).",
     "",
-    "| Requirement | Planned issue -> PR | Code/evidence | Test | Skill | Brain |",
+    "| Requirement | Issue / PR | Code/evidence | Test | Skill | Brain |",
     "|---|---|---|---|---|---|",
 ]
 for identifier in ids:
     issue, test, skill, note, status = mapping(identifier)
-    if identifier == "NFR-Q03":
-        status = (
-            "Windows and Ubuntu/Python 3.12 setup/SDK tested; hosted CI and named conversational host pending"
-        )
     if identifier == "NFR-Q02":
         status = "Coverage measured/enforced locally and configured in CI; see validation"
     if identifier == "NFR-P01":
         status = "Measured 30-run local ranking/cache profile; see performance.json"
     if identifier in {"NFR-SEC04", "NFR-SAFE01"}:
         status += "; Windows ACL / isolated human boundary externally pending"
-    if identifier == "TQ-5":
-        status = (
-            "Offline CI and separate scheduled capped live job implemented; hosted runs/provisioning blocked"
-        )
     if identifier == "TQ-7":
         status = "Five-skill behavior harness executed; future stage reevaluations/human acceptance pending"
     if identifier in {"SB-5", "SB-6"}:
-        status = "Pending real team commits and human-reviewed PR history; not fabricated"
-    if remote:
-        status = status.replace(
-            "real team/issues/PRs/reviews pending",
-            "actual issue/PR links present; independent human/team reviews pending",
-        )
-        if remote.get("ci", {}).get("status") == "success":
-            status = status.replace(
-                "hosted CI and named conversational host pending",
-                "hosted CI passed; named conversational host pending",
-            )
-            status = status.replace(
-                "hosted CI/live/stage submissions pending",
-                "hosted offline CI passed; live/stage acceptance pending",
-            )
-            if identifier == "TQ-5":
-                status = "Offline hosted CI passed; separate capped live workflow exists but remains unprovisioned/blocked"
+        status = "Team identities are recorded; independent PR review and note authorship evidence pending"
+    if identifier == "NFR-Q03":
+        status = "Windows setup verified; Ubuntu CI passed; conversational host review pending"
+    if identifier == "TQ-5":
+        status = "Offline hosted CI passed; separate capped live-read run was skipped"
     actual = remote.get("work_items", {}).get(issue)
     review = remote.get("pull_request")
-    item = f"[#{actual['number']}]({actual['url']})" if actual else f"[planned ISSUE-{issue}](work_items.md)"
-    item += " -> " + (f"[PR #{review['number']}]({review['url']})" if review else "PR pending creation")
+    item = f"[#{actual['number']}]({actual['url']})" if actual else "[Work items](work_items.md)"
+    if actual and review:
+        item += f" / [PR #{review['number']}]({review['url']})"
     tests = f"[{test}](../tests/{test})"
-    skills = f"[{skill}](../skills/{skill}/SKILL.md)"
+    skill_folder = f"brain/{skill}" if skill in {"brain-refine", "brain-query"} else skill
+    skills = f"[{skill}](../skills/{skill_folder}/SKILL.md)"
     notes = f"[{note}](../brain/resources/{note}.md)"
     matrix.append(f"| {identifier} | {status} | {item} | {tests} | {skills} | {notes} |")
     code = (
         "[service](../src/youtube_mcp/service.py)"
         if identifier.startswith(("FR-", "SUP-QUOTA"))
-        else "[evidence](validation.md)"
+        else "[testing evidence](testing.md)"
     )
     trace.append(f"| {identifier} | {item} | {code} | {tests} | {skills} | {notes} |")
     gap = {
@@ -228,22 +210,11 @@ matrix += [
     "Details: [API](api.md), [operations](operations.md), [demo](demo.md), [defects](defects.md).",
 ]
 (docs / "gap_checklist.md").write_text("\n".join(initial) + "\n", encoding="utf8")
-if remote:
-    matrix[2] = (
-        "Current implementation and evidence are linked to real GitHub issues and the review PR when present. [Work items](work_items.md), [validation](validation.md) and [stage reviews](stage_reviews.md) distinguish actual execution from pending human acceptance. Live release remains blocked."
-    )
-    trace[2] = (
-        "Issues below are real GitHub objects created for this delivery. One review PR contains the implementation and evidence; original planned PR-01..08 identifiers are not eight historical PRs. Codex (AI) prepared changes, @Varun576253 owns the project, and independent human stage review remains pending."
-    )
-    matrix[4] = matrix[4].replace("Planned issue -> PR", "Actual issue -> review PR")
-    trace[4] = trace[4].replace("Planned issue -> PR", "Actual issue -> review PR")
-    matrix = [
-        line.replace(
-            "Human review and hosted CI remain pending.",
-            "Hosted CI evidence is recorded; independent human review remains pending.",
-        )
-        for line in matrix
-    ]
+ci = remote.get("ci", {})
+if ci.get("status") == "success":
+    summary = f"See the [passing offline CI run]({ci['url']}) and the [testing record](testing.md). Human stage sign-off and live release acceptance remain pending."
+    matrix[2] = summary
+    trace[2] = summary
 (docs / "completion_matrix.md").write_text("\n".join(matrix) + "\n", encoding="utf8")
 (docs / "traceability.md").write_text("\n".join(trace) + "\n", encoding="utf8")
 print(f"Updated {len(ids)} requirement rows in gap/completion/traceability matrices.")

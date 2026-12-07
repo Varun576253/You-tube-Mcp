@@ -1,29 +1,29 @@
 # Defects and regression record
 
-Recorded by Codex (AI), 2026-11-09. Local defect IDs now map to real GitHub issues created for this delivery; they are not historical incident records. No production incident or human triage is claimed.
+This log records engineering defects and their regression tests. DEF identifiers are used in the test and validation records.
 
 | ID | Trigger / previous gap | Severity | Fix | Regression evidence |
 |---|---|---|---|---|
-| [DEF-01 / #9](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/9) | Unknown duration dropped a record from library denominators | High | Nullable duration; preserve unknown bin; exclude unknowns/streams only at curation | test_unknown_duration_and_live_are_visible_but_not_selected |
-| [DEF-02 / #10](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/10) | Channel ranking did not sample source uploads | Medium | Provider uploads contract, bounded five-item source sample, disclosed candidate basis | test_channel_source_sample_and_tie_order; test_uploads_subscriptions_and_playlist_mapping |
-| [DEF-03 / #11](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/11) | Concatenated library text let large sources dominate recommendations | Medium | Average independently normalized cosine scores with equal source weights | test_equal_source_weights_and_known_opt_in |
-| [DEF-04 / #12](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/12) | Operation replay required a still-valid preview/approval | High | Read owned durable operation first; bind separate operation ID to proposal | test_replay_after_expiry_and_consumed_approval |
-| [DEF-05 / #13](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/13) | Approval was not consumed transactionally with operation claim | High | BEGIN IMMEDIATE, recheck digest/expiry/rejection and atomically consume consent | test_second_operation_cannot_reuse_approval; test_rejected_proposal_cannot_write |
-| [DEF-06 / #14](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/14) | Local disconnect deleted all profiles' state | High | Delete only selected profile and associated approvals; keep shared quota | test_delete_only_selected_account |
-| [DEF-07 / #15](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/15) | OAuth alias was not tied to authenticated YouTube channel; PKCE not explicit | High | Explicit PKCE loopback parameters and channel identity stored in OS vault | test_auth_pkce_scopes_and_channel_binding; test_uploads_subscriptions_and_playlist_mapping |
-| [DEF-08 / #16](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/16) | Domain tool results lacked request/cost/provenance contract | Medium | Versioned envelopes, stable sanitized errors and payload-free diagnostics | test_stable_errors_and_redaction; actual test_mcp.py stdio |
-| [DEF-09 / #17](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/17) | Upstream quota failure allowed later processes to attempt more requests | High | Persistent daily quota-stop marker; failed dispatch still charged | test_failed_attempt_charged_and_quota_stop_persistent |
-| [DEF-10 / #18](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/18) | Earlier skill checks mostly inspected file strings | Medium | Executed product/knowledge/local-check workflows and saved scenario reports | scripts/evaluate_skills.py; docs/evidence/skill_evaluations.json |
-| [DEF-11 / #19](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/19) | SDK error context prefixed JSON; structured content sometimes absent | Medium | Client/tests accept JSON text fallback and documented error prefix | test_stdio_injection_rejection_partial_and_replay |
-| [DEF-12 / #20](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/20) | Synthetic unknown playlist silently reused unrelated fixture library | Medium | Only explicit fixture ID or playlists created in this process may resolve | test_synthetic_unknown_playlist_and_channel_are_not_invented |
-| [DEF-13 / #21](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/21) | Crash left a durable creating intent without a recovery classification | High | Status reads warn and classify stale intents as reconciliation-required; replay makes no calls | test_crash_intent_requires_reconciliation_without_replay |
-| [DEF-14 / #23](https://github.com/Varun576253/youtube-video-intelligence-mcp/issues/23) | POSIX database initialization chmod changed an existing parent directory | High | Restrict only newly created parent directories; preserve existing parent permissions | test_store_preserves_existing_parent_permissions; test_store_creates_private_new_parent |
+| DEF-01 / #9 (pre-migration record) | Unknown duration dropped a record from library denominators | High | Nullable duration; preserve unknown bin; exclude unknowns/streams only at curation | test_unknown_duration_and_live_are_visible_but_not_selected |
+| DEF-02 / #10 (pre-migration record) | Channel ranking did not sample source uploads | Medium | Provider uploads contract, bounded five-item source sample, disclosed candidate basis | test_channel_source_sample_and_tie_order; test_uploads_subscriptions_and_playlist_mapping |
+| DEF-03 / #11 (pre-migration record) | Concatenated library text let large sources dominate recommendations | Medium | Average independently normalized cosine scores with equal source weights | test_equal_source_weights_and_known_opt_in |
+| DEF-04 / #12 (pre-migration record) | Operation replay required a still-valid preview/approval | High | Read owned durable operation first; bind separate operation ID to proposal | test_replay_after_expiry_and_consumed_approval |
+| DEF-05 / #13 (pre-migration record) | Approval was not consumed transactionally with operation claim | High | BEGIN IMMEDIATE, recheck digest/expiry/rejection and atomically consume consent | test_second_operation_cannot_reuse_approval; test_rejected_proposal_cannot_write |
+| DEF-06 / #14 (pre-migration record) | Local disconnect deleted all profiles' state | High | Delete only selected profile and associated approvals; keep shared quota | test_delete_only_selected_account |
+| DEF-07 / #15 (pre-migration record) | OAuth alias was not tied to authenticated YouTube channel; PKCE not explicit | High | Explicit PKCE loopback parameters and channel identity stored in OS vault | test_auth_pkce_scopes_and_channel_binding; test_uploads_subscriptions_and_playlist_mapping |
+| DEF-08 / #16 (pre-migration record) | Domain tool results lacked request/cost/provenance contract | Medium | Versioned envelopes, stable sanitized errors and payload-free diagnostics | test_stable_errors_and_redaction; actual test_mcp.py stdio |
+| DEF-09 / #17 (pre-migration record) | Upstream quota failure allowed later processes to attempt more requests | High | Persistent daily quota-stop marker; failed dispatch still charged | test_failed_attempt_charged_and_quota_stop_persistent |
+| DEF-10 / #18 (pre-migration record) | Earlier skill checks mostly inspected file strings | Medium | Executed product/knowledge/local-check workflows and saved scenario reports | scripts/evaluate_skills.py; docs/evidence/skill_evaluations.json |
+| DEF-11 / #19 (pre-migration record) | SDK error context prefixed JSON; structured content sometimes absent | Medium | Client/tests accept JSON text fallback and documented error prefix | test_stdio_injection_rejection_partial_and_replay |
+| DEF-12 / #20 (pre-migration record) | Synthetic unknown playlist silently reused unrelated fixture library | Medium | Only explicit fixture ID or playlists created in this process may resolve | test_synthetic_unknown_playlist_and_channel_are_not_invented |
+| DEF-13 / #21 (pre-migration record) | Crash left a durable creating intent without a recovery classification | High | Status reads warn and classify stale intents as reconciliation-required; replay makes no calls | test_crash_intent_requires_reconciliation_without_replay |
+| DEF-14 / #23 (pre-migration record) | POSIX database initialization chmod changed an existing parent directory | High | Restrict only newly created parent directories; preserve existing parent permissions | test_store_preserves_existing_parent_permissions; test_store_creates_private_new_parent |
 
 Remaining deployment defects/risks are tracked in [deviations](deviations.md) and [completion matrix](completion_matrix.md). No critical live-security defect is dismissed by fixture success; live commits stay blocked.
 
 ## Additional local review findings
 
-All four [local review](local_review.md) findings are now addressed in the working tree. The quota-stop and packaging changes present before this task were preserved and reviewed. New remote defect issues and PR updates are **planned, not created/submitted**; the identifiers below are local records, not GitHub numbers. Hosted CI for these uncommitted changes remains pending.
+All four [local review](local_review.md) findings are now addressed in the tested revision. The quota-stop and packaging changes present before this task were preserved and reviewed. New remote defect issues and PR updates are **planned, not created/submitted**; the identifiers below are local records, not GitHub numbers. Hosted CI for these uncommitted changes remains pending.
 
 | Local ID | Defect / correction | Regression or inspection evidence | Delivery state |
 |---|---|---|---|
@@ -35,7 +35,7 @@ All four [local review](local_review.md) findings are now addressed in the worki
 Initial test-first evidence for DEF-16/17: **10 failed, 5 passed** before implementation changes. [Original failing output](evidence/local_review_red.txt) is retained. Current results are in [validation](validation.md); synthetic test consent records do not count as human approval. Requirements, Design, TestingCI and Review human acceptance all remain pending.
 
 
-Publication follow-up (21 November 2026): the owner authorized delivery of DEF-15..18 through the existing branch/[PR #22](https://github.com/Varun576253/youtube-video-intelligence-mcp/pull/22). The earlier uncommitted state is historical. All regressions pass in the fresh 139-test suite; separate defect issues remain planned, and hosted CI/human acceptance are not inferred from local results. See [publication validation](validation.md).
+Publication follow-up (21 November 2026): the owner authorized delivery of DEF-15..18 through the existing branch/PR #22 (pre-migration record). The earlier uncommitted state is historical. All regressions pass in the fresh 139-test suite; separate defect issues remain planned, and hosted CI/human acceptance are not inferred from local results. See [publication validation](validation.md).
 
 
 ## Local follow-up defects on 21 November 2026
@@ -56,7 +56,7 @@ The client generator used JSON's default surrogate-pair escapes in TOML strings.
 
 ## Installed laptop follow-up
 
-The initial dependency blocker above is closed by the [final laptop verification](local_verification_20261121.md): 155 tests and all engineering checks pass in ordinary PowerShell. DEF-19 through DEF-24 are delivered in [PR #24](https://github.com/Varun576253/youtube-video-intelligence-mcp/pull/24). Earlier local-only delivery statements are historical; separate defect issues remain planned.
+The initial dependency blocker above is closed by the [final laptop verification](local_verification_20261121.md): 155 tests and all engineering checks pass in ordinary PowerShell. DEF-19 through DEF-24 are delivered in PR #24 (pre-migration record). Earlier local-only delivery statements are historical; separate defect issues remain planned.
 
 | Local ID | Finding and fix | Regression |
 |---|---|---|

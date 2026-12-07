@@ -1,6 +1,6 @@
 # Supplied SRS alignment
 
-The user identified the supplied Mega Knight final SRS as the requirement baseline. The maintained [Markdown SRS](software_requirements.md) now transcribes that unchanged Version 1.3 Word document. The older repository version is preserved separately. Existing [completion](completion_matrix.md) and [traceability](traceability.md) matrices contain the detailed FR, NFR, SUP, DATA, BR, SK, SE, SB and TQ identifiers. The seven acceptance-test IDs are made explicit here.
+The Mega Knight final SRS is the requirements baseline. The maintained [Markdown SRS](software_requirements.md) now transcribes that unchanged Version 1.3 Word document. The older repository version is preserved separately. Existing [completion](completion_matrix.md) and [traceability](traceability.md) matrices contain the detailed FR, NFR, SUP, DATA, BR, SK, SE, SB and TQ identifiers. The seven acceptance-test IDs are made explicit here.
 
 | Acceptance test | Requirement | Existing test entry points | Remaining acceptance limit |
 |---|---|---|---|
@@ -16,6 +16,6 @@ The complete 155-test suite, including actual MCP stdio tests, now passes on thi
 
 ## Decisions updated from the supplied context
 
-The [team roster](team.md) closes the missing-team-information portion of TBD-01; faculty/institution fields remain unconfirmed. The chosen demonstration client for TBD-03 is ChatGPT/Codex on this laptop. A generated configuration is available, but compatibility remains unaccepted until the conversational demonstration runs. The user explicitly retained the live gate for TBD-04. TBD-05 OAuth/project setup and TBD-06 human relevance criteria remain pending. TBD-07 is implemented using explicit publication or playlist-addition dates, with unsupported history reported rather than invented.
+The [team roster](team.md) closes the missing-team-information portion of TBD-01; faculty/institution fields remain unconfirmed. The chosen demonstration client for TBD-03 is ChatGPT/Codex on this laptop. A generated configuration is available, but compatibility remains unaccepted until the conversational demonstration runs. The live gate remains in effect for TBD-04. TBD-05 OAuth/project setup and TBD-06 human relevance criteria remain pending. TBD-07 is implemented using explicit publication or playlist-addition dates, with unsupported history reported rather than invented.
 
 No requirement was removed to match the implementation. The documented [deviations](deviations.md), including request timeout and bounded channel evidence, still need actual human design review.

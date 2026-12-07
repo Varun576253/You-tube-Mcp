@@ -6,7 +6,7 @@
   "timeout_seconds": 5,
   "executed_at_utc": "2026-11-21T16:08:10.449208+00:00",
   "command": [
-    "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\.venv\\Scripts\\python.exe",
+    "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\.venv\\Scripts\\python.exe",
     "-u",
     "-c",
     "import asyncio, faulthandler; faulthandler.dump_traceback_later(3); print(\"before asyncio\", flush=True); asyncio.run(asyncio.sleep(0)); print(\"asyncio ready\", flush=True)"

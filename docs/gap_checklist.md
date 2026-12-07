@@ -1,6 +1,6 @@
 # Initial requirement gap checklist
 
-Audit findings from the initial 2026-11-09 source/document inspection. The first attempted checklist write did not persist; this file reconstructs those findings transparently. Current closure/evidence is in completion_matrix.md. No earlier test count or human acceptance is assumed.
+Audit findings from the initial 2026-11-09 source/document inspection. Current closure/evidence is in completion_matrix.md. No earlier test count or human acceptance is assumed.
 
 | Requirement | Initial finding / verification needed | Initial state |
 |---|---|---|

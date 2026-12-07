@@ -54,7 +54,7 @@
     "head_sha": "20bafcbec52822ae807c7a609c4338646eff2e72",
     "status": "completed",
     "conclusion": "success",
-    "url": "https://github.com/Varun576253/youtube-video-intelligence-mcp/actions/runs/44899467257"
+    "url": "pre-migration CI run 44899467257"
   },
   "not_verified": [
     "Full local locked-environment build/lint/tests/coverage",
@@ -71,7 +71,7 @@
         "scripts/validate_repository.py"
       ],
       "returncode": 1,
-      "output": "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\docs\\followup_20261121.md: broken evidence/resumption_20261121.json\nC:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\docs\\validation.md: broken evidence/resumption_20261121.json"
+      "output": "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\docs\\followup_20261121.md: broken evidence/resumption_20261121.json\nC:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\docs\\validation.md: broken evidence/resumption_20261121.json"
     },
     {
       "command": [

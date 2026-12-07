@@ -1,6 +1,8 @@
 # Laptop verification on 21 November 2026
 
-The installed project passes all automated engineering checks and the scripted fixture demonstration on Yashwanth's laptop. Yashwanth ran the final commands in ordinary PowerShell; Codex inspected their saved reports. This records engineering execution, not a human review or live YouTube approval. The owner subsequently authorized publication in [draft PR #24](https://github.com/Varun576253/youtube-video-intelligence-mcp/pull/24) on `codex/megaknight-local-verification`. The execution records below describe the verified prepublication working tree.
+> Historical record. For the current revision, see the [project status](../PROJECT_STATUS.md).
+
+The installed project passes all automated engineering checks and the scripted fixture demonstration on Yashwanth's laptop. Yashwanth ran the final commands in ordinary PowerShell; Codex inspected their saved reports. This records engineering execution, not a human review or live YouTube approval. The owner subsequently authorized publication in draft PR #24 (pre-migration record) on `codex/megaknight-local-verification`. The execution records below describe the verified prepublication working tree.
 
 ## Verified result
 

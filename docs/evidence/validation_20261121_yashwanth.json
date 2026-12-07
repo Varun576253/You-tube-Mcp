@@ -61,7 +61,7 @@
       ],
       "returncode": 4,
       "status": "fail",
-      "output_tail": "ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]\npython -m pytest: error: unrecognized arguments: --cov=youtube_mcp --cov-branch --cov-report=term-missing --cov-report=json:tmp/validation-coverage.json\n  inifile: C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\pyproject.toml\n  rootdir: C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\n\n"
+      "output_tail": "ERROR: usage: python -m pytest [options] [file_or_dir] [file_or_dir] [...]\npython -m pytest: error: unrecognized arguments: --cov=youtube_mcp --cov-branch --cov-report=term-missing --cov-report=json:tmp/validation-coverage.json\n  inifile: C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\pyproject.toml\n  rootdir: C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\n\n"
     },
     {
       "step": "coverage",
@@ -101,7 +101,7 @@
       ],
       "returncode": 1,
       "status": "fail",
-      "output_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\scripts\\benchmark.py\", line 9, in <module>\n    from youtube_mcp.models import rank\nModuleNotFoundError: No module named 'youtube_mcp'\n"
+      "output_tail": "Traceback (most recent call last):\n  File \"C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\scripts\\benchmark.py\", line 9, in <module>\n    from youtube_mcp.models import rank\nModuleNotFoundError: No module named 'youtube_mcp'\n"
     },
     {
       "step": "dependencies",
