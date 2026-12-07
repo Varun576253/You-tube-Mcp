@@ -1,5 +1,7 @@
 # Local engineering review — 2026-11-09
 
+> Historical record. For the current revision, see the [project status](../PROJECT_STATUS.md).
+
 Reviewed by Codex (AI). This is not human stage acceptance. Scope: Python implementation, tests, packaging, CI configuration and local delivery records. Remote PR state, branch protection, live credentials and provider policy were not independently verified in this review.
 
 ## Findings
@@ -38,4 +40,4 @@ The requested implementation fixes and the pre-existing quota/packaging fixes pa
 
 ## Publication follow-up — 21 November 2026
 
-The owner authorized pushing these engineering changes to the existing implementation branch/[PR #22](https://github.com/Varun576253/youtube-video-intelligence-mcp/pull/22), superseding the earlier leave-uncommitted instruction. All six required checks were rerun successfully (139 tests), plus coverage and eight executed skill scenarios; see [validation](validation.md). Separate follow-up defect issues remain planned. The review findings remain AI engineering evidence, not human stage acceptance. No merge, release, credentials or live writes are part of publication.
+The owner authorized pushing these engineering changes to the existing implementation branch/PR #22 (pre-migration record), superseding the earlier leave-uncommitted instruction. All six required checks were rerun successfully (139 tests), plus coverage and eight executed skill scenarios; see [validation](validation.md). Separate follow-up defect issues remain planned. The review findings remain AI engineering evidence, not human stage acceptance. No merge, release, credentials or live writes are part of publication.

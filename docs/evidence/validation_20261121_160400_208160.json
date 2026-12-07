@@ -7,7 +7,7 @@
     {
       "step": "build",
       "command": [
-        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\.venv\\Scripts\\python.exe",
         "-m",
         "build",
         "--no-isolation"
@@ -19,7 +19,7 @@
     {
       "step": "lint",
       "command": [
-        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\.venv\\Scripts\\python.exe",
         "-m",
         "ruff",
         "check",
@@ -34,7 +34,7 @@
     {
       "step": "format",
       "command": [
-        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\.venv\\Scripts\\python.exe",
         "-m",
         "ruff",
         "format",
@@ -50,7 +50,7 @@
     {
       "step": "tests",
       "command": [
-        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\.venv\\Scripts\\python.exe",
         "-m",
         "pytest",
         "-q",
@@ -67,7 +67,7 @@
     {
       "step": "coverage",
       "command": [
-        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\.venv\\Scripts\\python.exe",
         "scripts/check_coverage.py",
         "tmp/validation-coverage.json"
       ],
@@ -77,7 +77,7 @@
     {
       "step": "knowledge",
       "command": [
-        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\.venv\\Scripts\\python.exe",
         "scripts/validate_repository.py"
       ],
       "returncode": 0,
@@ -87,7 +87,7 @@
     {
       "step": "secrets",
       "command": [
-        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\.venv\\Scripts\\python.exe",
         "scripts/scan_secrets.py"
       ],
       "returncode": 0,
@@ -97,7 +97,7 @@
     {
       "step": "benchmark",
       "command": [
-        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\.venv\\Scripts\\python.exe",
         "scripts/benchmark.py"
       ],
       "returncode": 0,
@@ -107,7 +107,7 @@
     {
       "step": "dependencies",
       "command": [
-        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\youtube-video-intelligence-mcp\\.venv\\Scripts\\python.exe",
+        "C:\\Users\\yashw\\Downloads\\Academics\\Sem 5\\SEL\\Project\\pre-migration repository\\.venv\\Scripts\\python.exe",
         "-m",
         "pip",
         "check"

@@ -1,8 +1,10 @@
 # Validation record - 2026-11-09
 
+> Historical record. For the current revision, see the [project status](../PROJECT_STATUS.md).
+
 ## Current verification on 21 November 2026
 
-The main revision `20bafcbec52822ae807c7a609c4338646eff2e72` is merged. [Hosted run 44899467257](https://github.com/Varun576253/youtube-video-intelligence-mcp/actions/runs/44899467257) passed all required steps with 139 tests, 97.39% line coverage and eight skill scenarios. [Current laptop verification](local_verification_20261121.md) records 155 passing tests, 97.29% line coverage, all nine engineering checks, a passing scripted MCP demo and ten passing skill scenarios in ordinary PowerShell. These follow-up changes are published in [PR #24](https://github.com/Varun576253/youtube-video-intelligence-mcp/pull/24); the baseline hosted run covers the earlier main revision. Current follow-up CI is shown on the PR. The [supplied team roster](team.md) and [final SRS alignment](srs_alignment.md) now apply. All human stage decisions and live gates remain pending. Earlier entries below are historical and do not describe the current merge or CI status.
+The main revision `20bafcbec52822ae807c7a609c4338646eff2e72` is merged. Hosted run 44899467257 (pre-migration record) passed all required steps with 139 tests, 97.39% line coverage and eight skill scenarios. [Current laptop verification](local_verification_20261121.md) records 155 passing tests, 97.29% line coverage, all nine engineering checks, a passing scripted MCP demo and ten passing skill scenarios in ordinary PowerShell. These follow-up changes are published in PR #24 (pre-migration record); the baseline hosted run covers the earlier main revision. Current follow-up CI is shown on the PR. The [supplied team roster](team.md) and [final SRS alignment](srs_alignment.md) now apply. All human stage decisions and live gates remain pending. Earlier entries below are historical and do not describe the current merge or CI status.
 
 ## Historical records and detailed evidence
 
@@ -56,7 +58,7 @@ Executed `wsl -d Ubuntu -- bash scripts/validate_linux.sh` in an isolated Linux 
 
 ## Hosted CI follow-up
 
-[GitHub Actions run](https://github.com/Varun576253/youtube-video-intelligence-mcp/actions/runs/42517272930) passed for implementation commit `8cb6433f0bf5d388e8946de94b15ae3039018604`. Actual hosted result: 112 tests passed in 4.65s, 97.19% overall line coverage, critical branch thresholds passed, eight automated product/knowledge skill scenarios ran, and gitleaks reported no leaks. Local healthy/broken local-check skill scenarios are separately recorded in the ten-case local report. [Job/step evidence](evidence/github_ci.json) preserves the verified result. This closes hosted offline CI execution, not live verification or human review.
+GitHub Actions run (pre-migration record) passed for implementation commit `8cb6433f0bf5d388e8946de94b15ae3039018604`. Actual hosted result: 112 tests passed in 4.65s, 97.19% overall line coverage, critical branch thresholds passed, eight automated product/knowledge skill scenarios ran, and gitleaks reported no leaks. Local healthy/broken local-check skill scenarios are separately recorded in the ten-case local report. [Job/step evidence](evidence/github_ci.json) preserves the verified result. This closes hosted offline CI execution, not live verification or human review.
 
 
 ## Follow-up engineering review and demonstration
@@ -89,30 +91,6 @@ Packaging review: the pre-existing PROJECT_STATUS.md sdist addition remains in p
 This verification is Windows/Python 3.12.14 local evidence for an uncommitted revision. Earlier Linux/hosted CI results remain tied to their earlier snapshots; no new remote result or human acceptance is claimed. Live derived features and account commits remain policy-gated. No credential access, real human approval, live mutation, review submission, merge, commit, push or release was performed.
 
 Human decisions still needed: review/accept the API 1.1 client migration and correctness changes; genuinely perform Requirements, Design, TestingCI and Review acceptance; resolve existing deployment/provider/live-verification blockers. See [local review](local_review.md) and [project status](../PROJECT_STATUS.md).
-
-## Local implementation verification - 9 November 2026
-
-All six requested commands passed against the uncommitted local fixes. The exact executables, captured output and exit codes are in [local validation JSON](evidence/local_review_validation.json). Use the existing `.venv`; bare system Python was not substituted.
-
-| Command | Result |
-|---|---|
-| `C:\Users\varun\OneDrive\Documents\ChatGPT\SE_Lab\.venv\Scripts\python.exe -m build` | Exit 0 |
-| `C:\Users\varun\OneDrive\Documents\ChatGPT\SE_Lab\.venv\Scripts\ruff.exe check src tests scripts` | Exit 0 |
-| `C:\Users\varun\OneDrive\Documents\ChatGPT\SE_Lab\.venv\Scripts\ruff.exe format --check src tests scripts` | Exit 0 |
-| `C:\Users\varun\OneDrive\Documents\ChatGPT\SE_Lab\.venv\Scripts\pytest.exe -q` | Exit 0 |
-| `C:\Users\varun\OneDrive\Documents\ChatGPT\SE_Lab\.venv\Scripts\python.exe scripts/validate_repository.py` | Exit 0 |
-| `C:\Users\varun\OneDrive\Documents\ChatGPT\SE_Lab\.venv\Scripts\python.exe scripts/scan_secrets.py` | Exit 0 |
-
-**Full test suite: 139 passed.** A supplementary branch-coverage run also passed all 139 tests: overall line coverage 97.29%; models 90.91%, service 97.54%, store 94.00%, CLI 95.83% branch coverage. Eight affected product/knowledge workflow scenarios executed successfully; see [local skill record](evidence/local_review_skills.json). Existing ten-case reports are historical and are not presented as fresh runs of every skill.
-
-Test-first proof: the initial 15 new review cases produced **10 failed, 5 passed** before implementation fixes, then all 15 passed after the initial correction. [Original failing output](evidence/local_review_red.txt) is preserved; later expanded cases bring the review regression module to 23 cases, plus one actual stdio client scenario. The final suite also retains the pre-existing quota-stop regression and all expiry, ownership, replay and policy-gate tests.
-
-Packaging review: the pre-existing PROJECT_STATUS.md sdist addition remains in pyproject.toml. Source archive inspection confirmed that entry point and both new modules (contracts.py/errors.py); wheel inspection confirmed both new modules. The quota stop is checked in both reserve and transactional charge, including an existing cross-connection reservation. A new zero-dispatch/day-reset case verifies no attempted request is charged after the stop and that a fresh workflow can resume on the next configured day.
-
-This verification is Windows/Python 3.12.14 local evidence for an uncommitted revision. Earlier Linux/hosted CI results remain tied to their earlier snapshots; no new remote result or human acceptance is claimed. Live derived features and account commits remain policy-gated. No credential access, real human approval, live mutation, review submission, merge, commit, push or release was performed.
-
-Human decisions still needed: review/accept the API 1.1 client migration and correctness changes; genuinely perform Requirements, Design, TestingCI and Review acceptance; resolve existing deployment/provider/live-verification blockers. See [local review](local_review.md) and [project status](../PROJECT_STATUS.md).
-
 
 ## Publication verification — 21 November 2026
 

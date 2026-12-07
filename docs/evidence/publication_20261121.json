@@ -1,12 +1,12 @@
 {
   "date": "2026-11-21",
   "authorization": "The user explicitly requested commit and push after the passing laptop verification.",
-  "repository": "Varun576253/youtube-video-intelligence-mcp",
+  "repository": "Varun576253/pre-migration repository",
   "branch": "codex/megaknight-local-verification",
   "base_commit": "20bafcbec52822ae807c7a609c4338646eff2e72",
   "implementation_commit": "64d763294b7ce6d3810b2e322af801c4a770eb67",
   "redacted_diagnostics_commit": "b5e80e6cde4dfc2b0105058dd8af64925b25e00c",
-  "pull_request": "https://github.com/Varun576253/youtube-video-intelligence-mcp/pull/24",
+  "pull_request": "pre-migration PR 24",
   "review_state": "Draft, unmerged; independent human review pending.",
   "implementation_tree_verification": {
     "changed_or_added_files": 64,
@@ -16,11 +16,11 @@
   },
   "local_verification": "installed_final_20261121.json",
   "initial_ci": {
-    "url": "https://github.com/Varun576253/youtube-video-intelligence-mcp/actions/runs/44928025332",
+    "url": "pre-migration CI run 44928025332",
     "result": "All steps before gitleaks passed; secret gate reported one finding."
   },
   "diagnostic_ci": {
-    "url": "https://github.com/Varun576253/youtube-video-intelligence-mcp/actions/runs/44928255988",
+    "url": "pre-migration CI run 44928255988",
     "finding_rule": "generic-api-key",
     "finding_file": "docs/evidence/installed_final_20261121.json",
     "finding_line": 60,

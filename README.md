@@ -1,59 +1,34 @@
-# Mega Knight YouTube Video Intelligence MCP
+# YouTube Video Intelligence MCP
 
-A local Python MCP server for finding related educational videos, comparing channels, making recommendations, analyzing available library metadata and preparing constrained playlists. The AI client handles the conversation; the server checks the rules and controls provider access.
+Team Mega Knight built a Python Model Context Protocol (MCP) server for finding related educational videos and channels, recommending videos, analyzing available library metadata, and preparing playlists that fit a time or language constraint. The server checks constraints, tracks quota, and requires approval of the exact playlist preview before account writes.
 
-**Current scope:** all five workflows exist in synthetic fixture mode. An official YouTube Data API adapter is implemented and mock tested. Live derived features and all live playlist commits remain gated. The supplied SRS is not satisfied as a complete live release merely because fixture tests pass.
+[Project repository](https://github.com/Varun576253/YouTube-Mcp) · [Team](docs/team.md) · [Requirements](docs/software_requirements.md) · [Project status](PROJECT_STATUS.md)
 
-Start with [run on this laptop](docs/run_on_this_laptop.md), [project status](PROJECT_STATUS.md), [viva guide](docs/viva_guide.md) and [team](docs/team.md).
+## Stage 2 design
 
-## Quick start on Windows
+- [Architecture, UML, and data model](docs/architecture.md) and [rendered diagrams](docs/diagrams/)
+- [Architecture decision records](docs/adr/)
+- [brain-refine](skills/brain/brain-refine/SKILL.md), [brain-query](skills/brain/brain-query/SKILL.md), and [local-check](skills/local-check/SKILL.md)
+- [Second Brain index](brain/index.md), [vault log](brain/log.md), and [Stage 2 review](brain/projects/youtube-mcp/stage-2-review.md)
 
-From this folder, with Python 3.12+ and package-download access:
+## Stage 3 testing
+
+- [Automated tests](tests/) and [testing plan and results](docs/testing.md)
+- [Video-to-playlist skill](skills/video-to-playlist/SKILL.md) and [skill evaluation results](docs/evidence/skills_20261121_final.json)
+- [Defect log](docs/defects.md), [traceability matrix](docs/traceability.md), and [Stage 3 review](brain/projects/youtube-mcp/stage-3-review.md)
+
+## Run the project on Windows
+
+Install Python 3.12 or newer, then run these commands from the repository root in PowerShell.
 
 ```powershell
 .\scripts\setup.ps1
 .\.venv\Scripts\python.exe scripts/local_check.py --output tmp/local-check.json
-.\.venv\Scripts\python.exe scripts/run_validation.py
-```
-
-The setup helper uses the existing lockfile and generates `tmp/client/codex_mcp.toml` and `tmp/client/mcp_config.json`. Merge the appropriate snippet into the chosen client's existing MCP configuration and reload it. It does not install a connection automatically. This server uses stdio; running it directly does not open a chat interface.
-
-The laptop installation and [complete local validation](docs/local_verification_20261121.md) now pass: **155 tests, 97.29% line coverage**, all nine engineering checks, the scripted MCP demo and ten skill scenarios. Run MCP/asyncio checks in ordinary PowerShell; this restricted coding session blocks Windows event-loop startup. The merged baseline separately passed [hosted CI](https://github.com/Varun576253/youtube-video-intelligence-mcp/actions/runs/44899467257): 139 tests and 97.39% line coverage. New local changes have not run in hosted CI.
-
-## Tools and resources
-
-| Tool | Purpose |
-|---|---|
-| get_video | Metadata and an explicitly metadata-based summary |
-| find_similar_videos | Explainable local TF-IDF cosine ranking |
-| find_similar_channels | Channel ranking from bounded metadata samples |
-| recommend_videos | Recommendations from selected library sources |
-| analyze_library | Channel/category/duration counts and qualified date comparisons |
-| propose_playlist | Fixed preview with strict constraints, hash and expiry |
-| create_playlist | Execute only an exact human-approved proposal |
-| get_operation_status | Read saved progress without replaying writes |
-
-Read-only resource URI forms: `youtube://server/capabilities`, `youtube://quota/status`, `youtube://proposals/{proposal_id}`, `youtube://operations/{operation_id}`.
-
-Fixture references: video `demo0000000`, channel `@demo`, playlist `PLsynthetic01`. There is no watch history or transcript download. Video metadata is untrusted data. Selection is greedy by relevance; it does not guarantee optimal time fill.
-
-## Demonstrate
-
-```powershell
 .\.venv\Scripts\python.exe scripts/demonstrate_mcp.py --output tmp/mcp-demo.json
-.\.venv\Scripts\python.exe scripts/evaluate_skills.py --include-local-check --output tmp/skills.json
 ```
 
-The scripted demo verifies discovery, recommendations, analysis, a strict English Python playlist preview and refusal of unapproved creation. It supplies no approval and performs no account write. Use the [conversational runbook](docs/run_on_this_laptop.md) for the actual viva client. A human approval demonstration remains a separate task.
+The setup script installs the locked dependencies and generates client configuration under `tmp/client/`. See the [setup guide](docs/run_on_this_laptop.md) and [MCP contract](docs/api.md).
 
-## Engineering and documentation
+All five workflows are exercised using synthetic fixtures. The official YouTube Data API adapter is tested with mocks. Live derived features and live playlist writes remain gated. The [live release checklist](docs/live_release_handoff.md) records the requirements for enabling them.
 
-- [Supplied SRS v1.3](docs/software_requirements.md) and [acceptance-test mapping](docs/srs_alignment.md).
-- [Architecture and diagrams](docs/architecture.md), [development plan](docs/full_development_plan.md), [ADRs](docs/adr/005.md).
-- [API and error contracts](docs/api.md), [exported SDK schemas](docs/mcp_contract.json), [operations and recovery](docs/operations.md).
-- [Completion matrix](docs/completion_matrix.md), [traceability](docs/traceability.md), [validation](docs/validation.md), [defects](docs/defects.md).
-- [Second Brain](brain/index.md), [product skill](skills/video-to-playlist/SKILL.md) and the other four skills.
-- [Current local follow-up](docs/followup_20261121.md), [human review handoff](docs/review_handoff.md), [live release prerequisites](docs/live_release_handoff.md).
-
-The source documents supplied for this continuation are preserved unchanged under `inputs/`. Earlier README and status statements are retained as historical snapshots. This local directory was retrieved as a text source snapshot because cloning was unavailable; it has no Git history. The authorized follow-up is published in [draft PR #24](https://github.com/Varun576253/youtube-video-intelligence-mcp/pull/24) on `codex/megaknight-local-verification`, with the existing remote history and original binaries preserved. No merge or release is authorized.
-
+The original source materials are preserved in [inputs](inputs/). The developer handover is a historical snapshot.

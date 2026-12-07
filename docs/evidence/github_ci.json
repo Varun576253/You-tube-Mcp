@@ -1,8 +1,8 @@
 {
-  "repository": "Varun576253/youtube-video-intelligence-mcp",
+  "repository": "Varun576253/pre-migration repository",
   "commit_sha": "8cb6433f0bf5d388e8946de94b15ae3039018604",
   "run_id": 42517272930,
-  "url": "https://github.com/Varun576253/youtube-video-intelligence-mcp/actions/runs/42517272930",
+  "url": "pre-migration CI run 42517272930",
   "status": "completed",
   "conclusion": "success",
   "jobs": [

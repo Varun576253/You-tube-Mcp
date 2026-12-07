@@ -1,5 +1,7 @@
 Historical snapshot from main before the 21 November local follow-up. For current status, read PROJECT_STATUS.md.
 
+> Historical record. For the current revision, see the [project status](PROJECT_STATUS.md).
+
 # Project status and remaining work
 
 Last updated: **21 November 2026 (Asia/Kolkata)**. Maintainer: Codex (AI); project owner: **Varun576253**.
@@ -8,11 +10,11 @@ Last updated: **21 November 2026 (Asia/Kolkata)**. Maintainer: Codex (AI); proje
 
 ## Current location and evidence
 
-- Repository: [youtube-video-intelligence-mcp](https://github.com/Varun576253/youtube-video-intelligence-mcp).
+- Repository: pre-migration repository (pre-migration record).
 - Implementation branch: `codex/complete-youtube-mcp`.
-- Review: [PR #22](https://github.com/Varun576253/youtube-video-intelligence-mcp/pull/22), last verified open and unmerged.
+- Review: PR #22 (pre-migration record), last verified open and unmerged.
 - Last verified implementation commit: `69015a894cd29bcc68bb6ae5c77db1180c3cedf6`.
-- [Passing hosted CI for that commit](https://github.com/Varun576253/youtube-video-intelligence-mcp/actions/runs/42518933561).
+- Passing hosted CI for that commit (pre-migration record).
 - Detailed [requirement completion matrix](docs/completion_matrix.md), [traceability](docs/traceability.md) and [exact validation commands/results](docs/validation.md).
 
 ## Completed
@@ -89,4 +91,4 @@ Current local verification for these uncommitted changes: **139 tests passed on 
 
 The owner authorized pushing all project code to the existing implementation branch. This supersedes the earlier instruction to leave the engineering fixes uncommitted. The publication commit includes DEF-15..18, regression tests, API 1.1 and supporting documentation/evidence. Separate Word document drafts remain local. Earlier statements about uncommitted changes describe the 9 November snapshot.
 
-Fresh local checks passed: build, Ruff lint/format, **139 tests**, repository validation (13 notes) and secret-pattern scanning. Coverage and eight executed skill scenarios also passed; [publication validation](docs/validation.md) records the commands. Hosted checks for the publication revision must be verified separately; prior green CI is not evidence for it. Follow-up code is delivered through [PR #22](https://github.com/Varun576253/youtube-video-intelligence-mcp/pull/22); separate defect issues remain planned. Human acceptance at all four stages remains pending. Live derived features and account commits remain policy-gated. No human approval, merge or release is authorized by this push.
+Fresh local checks passed: build, Ruff lint/format, **139 tests**, repository validation (13 notes) and secret-pattern scanning. Coverage and eight executed skill scenarios also passed; [publication validation](docs/validation.md) records the commands. Hosted checks for the publication revision must be verified separately; prior green CI is not evidence for it. Follow-up code is delivered through PR #22 (pre-migration record); separate defect issues remain planned. Human acceptance at all four stages remains pending. Live derived features and account commits remain policy-gated. No human approval, merge or release is authorized by this push.

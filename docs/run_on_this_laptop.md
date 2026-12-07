@@ -1,6 +1,6 @@
 # Run Mega Knight on this laptop
 
-Use the existing local stdio server through ChatGPT/Codex. Start in the `youtube-video-intelligence-mcp` folder. Python 3.12 or newer is required. The default demonstration uses invented fixture videos and needs no Google account, API key or YouTube quota.
+Use the existing local stdio server through ChatGPT/Codex. Start in the `pre-migration repository` folder. Python 3.12 or newer is required. The default demonstration uses invented fixture videos and needs no Google account, API key or YouTube quota.
 
 ## Install
 

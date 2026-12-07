@@ -61,13 +61,11 @@ A 7200-second request is an upper bound. The fixture example selects 1140 second
 
 ## Explain the engineering evidence
 
-Unit tests check algorithms and constraints. Integration tests use HTTP mocks and actual storage. End-to-end tests use the official MCP stdio client for FR-1 through FR-5. CI runs without live credentials. The baseline main commit `20bafcbec52822ae807c7a609c4338646eff2e72` passed 139 tests and 97.39% line coverage on hosted Linux; that evidence applies to that revision.
-
-The local follow-up adds tests for unusable setups, timed-out checks, preserving evidence and generating correct synthetic client settings. The installed laptop now passes all 155 tests, 97.29% line coverage, the scripted SDK demo and all ten skill scenarios; see [laptop evidence](local_verification_20261121.md). A synthetic test success, an AI self-review, a PR merge and real human acceptance are four different kinds of evidence.
+Unit tests cover algorithms and constraints. Provider and storage integration tests cover mocked API responses and durable state. System tests drive all five workflows through the MCP stdio client. The Windows baseline run passed 155 tests and all ten skill scenarios, and the baseline GitHub offline workflow passed. See the [testing record](testing.md) for the exact revision and execution evidence.
 
 ## Walk one requirement through the project
 
-Use FR-5.5: read [the approval note](../brain/resources/07-approval.md), the [decision record](adr/005.md), `Service.create_playlist`, `Store.claim_operation`, the negative/replay tests and [traceability](traceability.md). Explain why an altered or expired preview gets no write. Then show the genuine issue and PR links already recorded in the matrix; do not claim the current local follow-up has a submitted PR.
+Use FR-5.5: read [the approval note](../brain/resources/07-approval.md), the [decision record](adr/005.md), `Service.create_playlist`, `Store.claim_operation`, the negative/replay tests and [traceability](traceability.md). Explain why an altered or expired preview gets no write. Then show how the current matrix connects the requirement to the test and design evidence.
 
 The five skills are reusable procedures, not replacements for application logic: video-to-playlist, local-check, brain-ingest, brain-refine and brain-query. The Second Brain uses PARA folders, linked distilled notes and an AI-session log. Team-authored notes and human reviews must be real contributions.
 

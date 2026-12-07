@@ -1,5 +1,7 @@
 Historical snapshot from main before the 21 November local follow-up. For current status, read PROJECT_STATUS.md.
 
+> Historical record. For the current revision, see the [project status](PROJECT_STATUS.md).
+
 # YouTube Lab MCP
 
 Start here for progress and next actions: [Project status and remaining work](PROJECT_STATUS.md).
@@ -67,7 +69,7 @@ All current MCP domain responses use a 1.1 envelope with data, request ID, warni
 Run executed skill workflows with `python scripts/evaluate_skills.py --include-local-check`. This is a behavioral harness with synthetic approval doubles, not human stage acceptance. Knowledge operations are also usable through `python scripts/knowledge.py`. The [live-read workflow](.github/workflows/live-read.yml) is separate, disabled until provisioned, read-only, and limited to five general units per Pacific day with zero searches. Live derived features and account commits are not completed or compliant merely because local tests pass.
 
 
-GitHub delivery: [implementation PR #22](https://github.com/Varun576253/youtube-video-intelligence-mcp/pull/22), [passing hosted CI](https://github.com/Varun576253/youtube-video-intelligence-mcp/actions/runs/42517272930), [real issue/PR map](docs/remote_links.json). The implementation is on `codex/complete-youtube-mcp`; `main` remains the bootstrap until independent human review. Earlier statements that no remote repository existed describe the local-only phase. No live YouTube writes, human approvals or release tag are claimed.
+GitHub delivery: implementation PR #22 (pre-migration record), passing hosted CI (pre-migration record), [real issue/PR map](docs/remote_links.json). The implementation is on `codex/complete-youtube-mcp`; `main` remains the bootstrap until independent human review. Earlier statements that no remote repository existed describe the local-only phase. No live YouTube writes, human approvals or release tag are claimed.
 
 The local Codex connection `youtube-intelligence-synthetic` is installed and enabled in fixture mode; reload MCP tools to use it in an existing client. [Installed connection details](docs/operations.md#installed-codex-connection).
 
